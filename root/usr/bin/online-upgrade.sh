@@ -151,14 +151,16 @@ do_check() {
     return 0
   fi
   cur_device=$(awk 'NR==1 {print $1; exit}' "$BUILD_INFO" 2>/dev/null)
-  cur_ts=$(awk 'NR==1 {print $2; exit}' "$BUILD_INFO" 2>/dev/null)
+  # build-info 的时间戳是 14 位（含秒），manifest 的 build_ts 是 12 位（到分钟）；
+  # 比较前统一截到 12 位，否则没有 run_id 的旧固件会永远比较失败。
+  cur_ts=$(awk 'NR==1 {print substr($2, 1, 12); exit}' "$BUILD_INFO" 2>/dev/null)
   cur_run=$(awk 'NR==1 {print $3; exit}' "$BUILD_INFO" 2>/dev/null)
   case "$cur_run" in ''|*[!A-Za-z0-9._-]*) cur_run='' ;; esac
   if [ -n "$cur_device" ] && [ "$cur_device" != "$DEVICE" ]; then
     error_json 3 '当前固件设备与配置不匹配'
     return 0
   fi
-  is_digits "$cur_ts" || { error_json 3 '当前固件构建信息不完整'; return 0; }
+  is_digits "$cur_ts" && [ "${#cur_ts}" -eq 12 ] || { error_json 3 '当前固件构建信息不完整'; return 0; }
   if ! load_manifest; then
     error_json "$err_code" "$err_msg"
     return 0

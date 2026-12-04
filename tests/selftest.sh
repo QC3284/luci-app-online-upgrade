@@ -141,6 +141,19 @@ printf '%s %s %s\n' "$DEVICE" 202601030000 300 > "$BUILD_INFO"
 run check
 eq "$(json_get "$OUT" update)" false 'older manifest is not an update'
 
+# check: fallback compares 14-digit build-info timestamp at minute precision
+printf '%s %s initial\n' "$DEVICE" 20260101000000 > "$BUILD_INFO"
+run check
+eq "$(json_get "$OUT" update)" true 'timestamp fallback detects newer build'
+printf '%s %s initial\n' "$DEVICE" 20260103000000 > "$BUILD_INFO"
+run check
+eq "$(json_get "$OUT" update)" false 'timestamp fallback handles 14-digit local time'
+
+# check: malformed build timestamp fails closed
+printf '%s %s 100\n' "$DEVICE" 20260101 > "$BUILD_INFO"
+run check
+eq "$(json_get "$OUT" code)" 3 'short build timestamp is rejected'
+
 # check: missing build-info fails closed
 rm -f "$BUILD_INFO"
 run check
