@@ -238,6 +238,13 @@ rm -f "$TMP/run/firmware.bin"
 run flash --keep
 if [ "$RC" -ne 0 ]; then pass 'flash without firmware is rejected'; else fail 'flash without firmware should fail'; fi
 
+# ACL: the UI only needs our script; do not grant a general-purpose shell.
+if grep -q '"/bin/sh"' "$ROOT/root/usr/share/rpcd/acl.d/luci-app-online-upgrade.json"; then
+  fail 'ACL must not grant /bin/sh exec'
+else
+  pass 'ACL does not grant /bin/sh exec'
+fi
+
 echo
 echo "passed: $PASS, failed: $FAIL"
 [ "$FAIL" -eq 0 ]

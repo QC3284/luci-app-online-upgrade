@@ -5,8 +5,7 @@
 			"file": {
 				"/tmp/online-upgrade-status": [ "read" ],
 				"/etc/firmware-build-info": [ "read" ],
-				"/usr/bin/online-upgrade.sh": [ "exec" ],
-				"/bin/sh": [ "exec" ]
+				"/usr/bin/online-upgrade.sh": [ "exec" ]
 			}
 		}
 	}
