@@ -1,6 +1,4 @@
 # LuCI configuration for online-upgrade
 
 config online-upgrade 'settings'
-	option repo 'QC3284/openwrt-actions'
-	option proxy 'https://ghfast.top/'
-	option keep_config '1'
+	option repo 'QC3284/immortalwrt-actions'

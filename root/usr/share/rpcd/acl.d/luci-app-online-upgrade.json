@@ -2,34 +2,12 @@
 	"luci-app-online-upgrade": {
 		"description": "Grant access to LuCI app online-upgrade",
 		"read": {
-			"cgi-io": [ "exec" ],
 			"file": {
 				"/tmp/online-upgrade-status": [ "read" ],
-				"/tmp/online-upgrade.log": [ "read" ],
-				"/tmp/pre-upgrade-backup-*": [ "read" ],
-				"/root/pre-upgrade-backup-*": [ "read" ],
 				"/etc/firmware-build-info": [ "read" ],
-				"/etc/config/online-upgrade": [ "read" ],
-				"/etc/config/sysupgrade.tgz": [ "read" ],
-				"/lib/upgrade/keep.d/online-upgrade": [ "read" ],
 				"/usr/bin/online-upgrade.sh": [ "exec" ],
-				"/sbin/uci": [ "exec" ],
-				"/bin/cat": [ "exec" ],
-				"/bin/sh": [ "exec" ],
-				"/bin/date": [ "exec" ],
-				"/bin/ls": [ "exec" ]
-			},
-			"ubus": {
-				"service": [ "list" ]
-			},
-			"uci": [ "online-upgrade" ]
-		},
-		"write": {
-			"file": {
-				"/etc/config/online-upgrade": [ "write" ],
-				"/tmp/manual-restore-upload.tar.gz": [ "write" ]
-			},
-			"uci": [ "online-upgrade" ]
+				"/bin/sh": [ "exec" ]
+			}
 		}
 	}
 }

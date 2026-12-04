@@ -7,7 +7,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=luci-app-online-upgrade
-PKG_VERSION:=2.0.0
+PKG_VERSION:=2.1.0
 PKG_RELEASE:=1
 # 默认构建类型为 ipk，后续在 CI 中可通过修改 .config 生成 apk
 PKG_BUILD_TYPE ?= ipk
@@ -25,15 +25,15 @@ define Package/luci-app-online-upgrade
 	SECTION:=luci
 	CATEGORY:=LuCI
 	SUBMENU:=3. Applications
-	TITLE:=Firmware online upgrade from GitHub
+	TITLE:=Firmware online upgrade from OTA manifest
 	PKGARCH:=all
 	DEPENDS:=$(LUCI_DEPENDS)
 endef
 
 define Package/luci-app-online-upgrade/description
-	Automatically check and upgrade ImmortalWrt/OpenWrt firmware
-	from GitHub Releases. Adapted for multi-device release list lookup. Supports custom repository, release tag,
-	download proxy, and configuration preservation.
+	Check, download and flash ImmortalWrt/OpenWrt firmware from the
+	per-device OTA manifest published by openwrt-actions. Keeps the LuCI
+	menu and sysupgrade flow; no GitHub HTML/API scraping.
 endef
 
 define Package/luci-app-online-upgrade/conffiles
