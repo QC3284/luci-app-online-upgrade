@@ -32,7 +32,7 @@ https://github.com/<owner>/<repo>/releases/download/ota-channel/manifest-<设备
 
 默认仓库为 [QC3284/immortalwrt-actions](https://github.com/QC3284/immortalwrt-actions)。构建侧需要：
 
-- 成功构建后上传正式 Release，资产中包含 `*sysupgrade.bin`
+- 成功构建后上传正式 Release，资产中包含 `*sysupgrade*.bin`（带不带时间戳均可）
 - 运行 `script/gen-ota-manifest.py`，把 `manifest-<设备名>.json` 上传到固定 tag `ota-channel`
 - OTA 清单 Release 不能被清理动作删除（工作流使用 `releases_keep_keyword: ota-channel` 保留）
 - 设备名与 `/etc/board.json` 中 `model.id` 的规范化结果一致（逗号/空格/斜杠转下划线、转小写）
