@@ -10,7 +10,9 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # 23.05 SDK 的 prereq 检查只接受 GNU install；ubuntu-26.04 已切换到 uutils，
+    # 会把 "install --version" 判成非 GNU 而直接失败。固定到 24.04 保持可复现。
+    runs-on: ubuntu-24.04
 
     steps:
       # ---------- 1. 检出源码 ----------
@@ -70,8 +72,9 @@ jobs:
       - name: Install feeds (SDK 23.05)
         run: |
           cd sdk23
-          # luci 包的编译依赖头文件 (lua.h / ucode/module.h / netlink/msg.h) 来自 packages feed
-          ./scripts/feeds update luci packages
+          # lua.h / ucode/module.h / netlink/msg.h 来自 SDK 的 base feed；
+          # 只更新 luci/packages 会让 lucihttp / rpcd-mod-luci 缺头文件。
+          ./scripts/feeds update -a
           ./scripts/feeds install -a
           make defconfig
 
@@ -99,8 +102,8 @@ jobs:
       - name: Install feeds (SDK 25.12)
         run: |
           cd sdk25
-          # luci 包的编译依赖头文件 (lua.h / ucode/module.h / netlink/msg.h) 来自 packages feed
-          ./scripts/feeds update luci packages
+          # 同上：base feed 提供 lua/ucode/netlink 头文件。
+          ./scripts/feeds update -a
           ./scripts/feeds install -a
           make defconfig
 
